@@ -9,6 +9,7 @@ export type Template = {
   description: string;
   features: string[];
   media: TemplateMedia[];
+  demoUrl?: string; 
 };
 
 /**

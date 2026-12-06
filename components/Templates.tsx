@@ -27,8 +27,9 @@ const templates: Template[] = [
     id: "restaurant",
     title: "Restaurant",
     description:
-      "Speisekarte mit Kategorien, Atmosphäre-Bildern und Tischreservierung.",
-    tags: ["Speisekarte", "Reservierung", "Galerie"],
+      "Elegante Seite mit Speisekarte, Online-Reservierung und Live-Anpassung von Farbe, Schrift und Name zum Ausprobieren.",
+    tags: ["Speisekarte", "Reservierung", "Live-Anpassung", "Mobil optimiert"],
+    href: "/demo/restaurant",
   },
   {
     id: "coming-soon",

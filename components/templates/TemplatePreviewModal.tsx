@@ -1,10 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Film, Send, X } from "lucide-react";
 import type { Template } from "@/lib/templates";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Film,
+  Send,
+  X,
+} from "lucide-react";
 
 type TemplatePreviewModalProps = {
   template: Template;
@@ -213,16 +221,26 @@ export function TemplatePreviewModal({
                 </span>
               ))}
             </div>
-            <a
-              href="#contact"
-              onClick={onClose}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-black transition hover:brightness-110"
-            >
-              <Send size={15} />
-              Ähnliches Projekt anfragen
-            </a>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+              {template.demoUrl ? (
+                <Link
+                  href={template.demoUrl}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-bold text-white transition hover:border-accent hover:text-accent"
+                >
+                  Live-Demo ansehen
+                  <ArrowUpRight size={15} />
+                </Link>
+              ) : null}
+              <a
+                href="#contact"
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-black transition hover:brightness-110"
+              >
+                <Send size={15} />
+                Ähnliches Projekt anfragen
+              </a>
+            </div>
           </div>
-
         </div>
       </motion.div>
     </motion.div>

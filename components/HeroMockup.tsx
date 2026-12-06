@@ -23,8 +23,9 @@ const slides: Slide[] = [
   },
   {
     label: "Restaurant",
-    url: "Restaurant-Vorlage",
-    src: "/images/templates/restaurant-01-hero.svg",
+    url: "www.beispiel-restaurant.at",
+    src: "/images/templates/restaurant-01.png",
+    href: "/demo/restaurant",
   },
   {
     label: "Coming Soon",

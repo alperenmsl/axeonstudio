@@ -35,6 +35,7 @@ export const navLinks = [
   { href: "/#services", label: "Dienstleistungen" },
   { href: "/#templates", label: "Website Vorlagen" },
   { href: "/#contact", label: "Kontakt" },
+  { href: "/karriere", label: "Karriere" },
 ] as const;
 
 export const services = [
