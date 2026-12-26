@@ -32,7 +32,6 @@ export function Hero() {
   const glowX = useSpring(mouseX, { stiffness: 120, damping: 24 });
   const glowY = useSpring(mouseY, { stiffness: 120, damping: 24 });
   const mouseGlow = useMotionTemplate`radial-gradient(340px circle at ${glowX}px ${glowY}px, rgba(255, 189, 57, 0.08), transparent 70%)`;
-
   return (
     <section
       id="home"
@@ -146,6 +145,9 @@ export function Hero() {
         {/* Spalte 2: Mockup */}
         <HeroMockup />
       </div>
+
+      {/* Weicher Übergang nach unten */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#050505]" />
 
       {/* Scroll hint */}
       <a

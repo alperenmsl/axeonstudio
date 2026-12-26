@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import { IdCard } from "@/components/IdCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { site } from "@/lib/content";
 
@@ -12,24 +12,18 @@ export function About() {
       className="relative scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:gap-12 sm:px-5 md:grid-cols-2 md:gap-16 md:px-8">
+        {/* Linke Spalte: Mitarbeiterausweis */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl bg-surface md:max-w-none"
+          className="flex justify-center"
         >
-          <Image
-            src="/images/alperen.svg"
-            alt={`${site.owner} – ${site.fullName}`}
-            fill
-            className="object-cover object-top"
-            sizes="(max-width: 768px) 100vw, 40vw"
-            preload
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+          <IdCard />
         </motion.div>
 
+        {/* Rechte Spalte: Text */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
