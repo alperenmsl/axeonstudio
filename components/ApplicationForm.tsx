@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -172,7 +172,10 @@ export function ApplicationForm({
   );
   const [error, setError] = useState("");
   const [touched, setTouched] = useState({ email: false, phone: false });
-  const started = useRef(Date.now()); // Zeitpunkt, an dem das Formular geöffnet wurde (Bot-Schutz)
+  const started = useRef(0); // Zeitpunkt, an dem das Formular geöffnet wurde (Bot-Schutz)
+  useEffect(() => {
+    started.current = Date.now();
+  }, []);
 
   const set = (k: keyof typeof f, v: string | number | boolean) =>
     setF((p) => ({ ...p, [k]: v }));
