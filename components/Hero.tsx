@@ -1,71 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  animate,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { site } from "@/lib/content";
+import { motion, useReducedMotion } from "framer-motion";
 import { HeroMockup } from "./HeroMockup";
 
-const rotatingWords = ["Webseiten", "Logos", "Branding", "Webshops"];
-
 export function Hero() {
-  const [wordIndex, setWordIndex] = useState(0);
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const id = window.setInterval(
-      () => setWordIndex((index) => (index + 1) % rotatingWords.length),
-      2600,
-    );
-    return () => window.clearInterval(id);
-  }, []);
+  // Ein einziger Ablauf beim Laden: Elemente erscheinen nacheinander
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduce ? 0 : 0.1 } },
+  };
+  const item = {
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.55, ease: "easeOut" as const },
+    },
+  };
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const glowOpacity = useMotionValue(0);
-  const glowX = useSpring(mouseX, { stiffness: 120, damping: 24 });
-  const glowY = useSpring(mouseY, { stiffness: 120, damping: 24 });
-  const mouseGlow = useMotionTemplate`radial-gradient(340px circle at ${glowX}px ${glowY}px, rgba(255, 189, 57, 0.08), transparent 70%)`;
   return (
     <section
       id="home"
-      onMouseEnter={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        mouseX.jump(event.clientX - rect.left);
-        mouseY.jump(event.clientY - rect.top);
-        animate(glowOpacity, 1, { duration: 0.3 });
-      }}
-      onMouseMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        mouseX.set(event.clientX - rect.left);
-        mouseY.set(event.clientY - rect.top);
-      }}
-      onMouseLeave={() => animate(glowOpacity, 0, { duration: 0.4 })}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-14 sm:pt-16 md:pt-20"
+      className="relative overflow-hidden pb-20 pt-28 sm:pt-32 md:pb-28 md:pt-40"
     >
+      {/* Hintergrund wie bisher: warmer Glow und feines Raster */}
       <div className="hero-glow pointer-events-none absolute inset-0" />
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div className="animate-float-slow pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
-      <div className="animate-float-slower pointer-events-none absolute -right-20 bottom-1/4 h-64 w-64 rounded-full bg-accent/5 blur-3xl" />
-      <motion.div
-        className="pointer-events-none absolute inset-0 hidden md:block"
-        style={{ background: mouseGlow, opacity: glowOpacity }}
-      />
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-5 sm:py-20 md:px-8 md:py-32 lg:grid-cols-2">
-        {/* Spalte 1: Text */}
-        <div>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-5 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <motion.div variants={container} initial="hidden" animate="show">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 text-[0.7rem] font-semibold tracking-wide text-accent sm:mb-6 sm:text-xs"
+            variants={item}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
@@ -74,92 +42,52 @@ export function Hero() {
             Verfügbar für neue Projekte
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="font-display text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl xl:text-6xl"
-          >
-            Wir sind <span className="text-accent">{site.fullName}</span>
+          <motion.h1 variants={item} className="font-display tracking-tight">
+            <span className="block text-5xl font-bold leading-[1.02] text-accent sm:text-6xl xl:text-7xl">
+              Axeon Studio
+            </span>
+            <span className="mt-4 block max-w-lg text-2xl font-semibold leading-snug text-balance text-white sm:text-3xl">
+              Websites und Logos für kleine Unternehmen.
+            </span>
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="font-display mt-4 flex flex-wrap items-baseline gap-x-2 text-lg font-semibold text-white/85 sm:mt-5 sm:text-2xl"
-          >
-            Spezialisiert auf
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={rotatingWords[wordIndex]}
-                initial={{ y: 14, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -14, opacity: 0 }}
-                transition={{ duration: 0.28 }}
-                className="inline-block text-accent"
-              >
-                {rotatingWords[wordIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24 }}
-            className="mt-5 max-w-xl text-base text-muted sm:mt-6 sm:text-lg md:text-xl"
+            variants={item}
+            className="mt-6 max-w-lg text-lg leading-relaxed text-muted"
           >
-            {site.tagline}
+            Ich bin Alperen Meseli, Webentwickler und Designer in Dornbirn. Sie
+            sprechen direkt mit mir – von der ersten Idee bis zur fertigen,
+            gehosteten Seite.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.34 }}
-            className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+            variants={item}
+            className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
           >
             <a
               href="#contact"
-              className="group/btn relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-bold tracking-wide text-black transition hover:brightness-110 sm:w-auto"
+              className="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-black transition hover:brightness-110"
             >
-              <span
-                aria-hidden
-                className="absolute inset-y-0 -left-3/4 w-1/2 skew-x-[-20deg] bg-white/25 transition-transform duration-500 group-hover/btn:translate-x-[320%]"
-              />
               Projekt anfragen
-              <ArrowRight
-                size={16}
-                className="relative transition-transform duration-300 group-hover/btn:translate-x-1"
-              />
             </a>
             <a
-              href="#services"
-              className="inline-flex w-full items-center justify-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent sm:w-auto"
+              href="#templates"
+              className="text-sm font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-4 transition hover:decoration-accent"
             >
-              Leistungen ansehen
+              Demos ansehen
             </a>
           </motion.div>
-        </div>
 
-        {/* Spalte 2: Mockup */}
+          <motion.p variants={item} className="mt-8 text-sm text-muted">
+            Antwort in der Regel innerhalb von 24 Stunden.
+          </motion.p>
+        </motion.div>
+
         <HeroMockup />
       </div>
 
       {/* Weicher Übergang nach unten */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#050505]" />
-
-      {/* Scroll hint */}
-      <a
-        href="#about"
-        aria-label="Nach unten zu Über uns scrollen"
-        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-muted transition hover:text-accent sm:flex"
-      >
-        <span className="text-[0.62rem] font-semibold tracking-[0.32em] uppercase">
-          Scrollen
-        </span>
-        <ChevronDown size={18} className="animate-bounce" />
-      </a>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#050505]" />
     </section>
   );
 }

@@ -1,150 +1,137 @@
-import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { footerServices, navLinks, site } from "@/lib/content";
 
-function InstagramIcon() {
+const YEAR = 2026;
+
+type IconProps = { className?: string };
+
+const svgProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+function InstagramIcon({ className }: IconProps) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect
-        x="3"
-        y="3"
-        width="18"
-        height="18"
-        rx="5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    <svg {...svgProps} className={className}>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
     </svg>
   );
 }
 
-function FacebookIcon() {
+function LinkedinIcon({ className }: IconProps) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v7h3v-7h2.5l.5-3H14V9z"
-        fill="currentColor"
-      />
+    <svg {...svgProps} className={className}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
 
-function LinkedInIcon() {
+function FacebookIcon({ className }: IconProps) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M6.5 9.5H9v9H6.5v-9zM7.8 5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.5h2.4v1.2h.1c.3-.6 1.2-1.3 2.5-1.3 2.6 0 3.1 1.7 3.1 4v5.1H16.6v-4.5c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6H11v-9z"
-        fill="currentColor"
-      />
+    <svg {...svgProps} className={className}>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   );
 }
+
+const socials = [
+  { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
+  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedinIcon },
+  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon },
+];
+
+const linkClass =
+  "text-muted underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-white hover:decoration-accent";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface/40 pt-12 pb-8 sm:pt-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-white/10 bg-[#080808]">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-5 md:px-8 md:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.3fr] lg:gap-10">
+          {/* Marke und Aufruf */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Über uns
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Alle unsere sozialen Medien für weiteren Kontakt
+            <p className="font-display text-2xl font-bold tracking-tight text-white">
+              {site.fullName}
             </p>
-            <div className="mt-5 flex gap-3">
-              <a
-                href={site.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-white transition hover:border-accent hover:text-accent"
-              >
-                <InstagramIcon />
-              </a>
-              <a
-                href={site.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-white transition hover:border-accent hover:text-accent"
-              >
-                <FacebookIcon />
-              </a>
-              <a
-                href={site.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-white transition hover:border-accent hover:text-accent"
-              >
-                <LinkedInIcon />
-              </a>
-            </div>
+            <p className="mt-3 max-w-xs leading-relaxed text-muted">
+              Websites und Logos für kleine Unternehmen – persönlich aus
+              Dornbirn.
+            </p>
+            <Link
+              href="/#contact"
+              className="mt-7 inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black transition hover:brightness-110"
+            >
+              Projekt anfragen
+            </Link>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 ${linkClass}`}
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Links
-            </h3>
-            <ul className="mt-4 space-y-2">
+          {/* Seiten */}
+          <nav aria-label="Seiten">
+            <h3 className="text-sm font-semibold text-white">Seiten</h3>
+            <ul className="mt-5 space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted transition hover:text-accent"
-                  >
-                    → {link.label}
-                  </a>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
+          {/* Leistungen */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Dienstleistungen
-            </h3>
-            <ul className="mt-4 space-y-2">
+            <h3 className="text-sm font-semibold text-white">Leistungen</h3>
+            <ul className="mt-5 space-y-3">
               {footerServices.map((service) => (
                 <li key={service}>
-                  <a
-                    href="#services"
-                    className="text-sm text-muted transition hover:text-accent"
-                  >
-                    → {service}
-                  </a>
+                  <Link href="/#services" className={linkClass}>
+                    {service}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Kontakt */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Haben Sie noch Fragen?
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li className="flex items-start gap-2">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
-                {site.address}
-              </li>
+            <h3 className="text-sm font-semibold text-white">Kontakt</h3>
+            <ul className="mt-5 space-y-3 text-muted">
+              <li>{site.address}</li>
               <li>
                 <a
                   href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2 transition hover:text-accent"
+                  className={linkClass}
                 >
-                  <Phone size={16} className="shrink-0 text-accent" />
                   {site.phone}
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-2 transition hover:text-accent"
-                >
-                  <Mail size={16} className="shrink-0 text-accent" />
+                <a href={`mailto:${site.email}`} className={linkClass}>
                   {site.email}
                 </a>
               </li>
@@ -152,27 +139,34 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-center text-xs leading-relaxed text-muted sm:mt-12 sm:text-sm">
-          Copyright © 2026 All rights reserved
-          <span className="mx-1.5 hidden sm:inline">|</span>
-          <br className="sm:hidden" />
-          This website made by{" "}
-          <a
-            href={site.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent transition hover:brightness-110"
-          >
-            {site.fullName}
-          </a>
-        </div>
-        <div className="flex gap-4 text-sm text-muted">
-          <Link href="/impressum" className="hover:text-accent">
-            Impressum
-          </Link>
-          <Link href="/datenschutz" className="hover:text-accent">
-            Datenschutz
-          </Link>
+        {/* Abschlusszeile */}
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+          <p>
+            © {YEAR} {site.fullName}, {site.legal.city}
+          </p>
+
+          <p className="flex items-center gap-2">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Aktuell frei für neue Projekte
+          </p>
+
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <li>
+              <Link href="/impressum" className={linkClass}>
+                Impressum
+              </Link>
+            </li>
+            <li>
+              <Link href="/datenschutz" className={linkClass}>
+                Datenschutz
+              </Link>
+            </li>
+            <li>
+              <Link href="/#home" className={linkClass}>
+                Nach oben
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

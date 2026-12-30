@@ -1,68 +1,39 @@
-"use client";
-
-import { motion } from "framer-motion";
-import {
-  Monitor,
-  PenTool,
-  Rocket,
-  Server,
-  Shield,
-  Smartphone,
-} from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { services } from "@/lib/content";
-
-const icons = {
-  monitor: Monitor,
-  server: Server,
-  shield: Shield,
-  pen: PenTool,
-  smartphone: Smartphone,
-  rocket: Rocket,
-} as const;
 
 export function Services() {
   return (
     <section
       id="services"
-      className="relative scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20 md:py-28"
+      className="relative scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
         <SectionHeading
-          watermark="Dienstleistungen"
-          title="Unsere Dienstleistungen"
-          subtitle="Dienstleistungen, die wir anbieten"
+          title="Was ich für Sie tue"
+          subtitle="Von der ersten Skizze bis zum Hosting – alles aus einer Hand."
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = icons[service.icon];
-            return (
-              <motion.article
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
-                className="group relative rounded-2xl border border-border bg-surface/50 p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_50px_-20px_rgba(255,189,57,0.25)] sm:p-7"
-              >
-                <span className="font-display absolute right-5 top-4 text-sm font-bold text-white/15 transition group-hover:text-accent/80">
-                  0{index + 1}
-                </span>
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent transition duration-300 group-hover:bg-accent group-hover:text-black">
-                  <Icon size={20} strokeWidth={1.75} />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-white">
+        <ul className="border-t border-white/15">
+          {services.map((service) => (
+            <li key={service.title} className="group border-b border-white/15">
+              <div className="grid gap-3 py-7 transition-all duration-300 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-10 md:py-9 md:group-hover:pl-4">
+                <h3 className="font-display text-3xl font-bold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-accent sm:text-4xl lg:text-5xl">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="max-w-md leading-relaxed text-muted transition-colors duration-300 group-hover:text-white/80">
                   {service.description}
                 </p>
-                <div className="mt-5 h-1 w-12 bg-accent transition-all duration-300 group-hover:w-20" />
-              </motion.article>
-            );
-          })}
-        </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#contact"
+          className="mt-10 inline-block text-sm font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
+        >
+          Projekt besprechen
+        </a>
       </div>
     </section>
   );

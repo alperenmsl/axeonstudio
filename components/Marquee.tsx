@@ -1,37 +1,47 @@
-import { Sparkles } from "lucide-react";
-
 const items = [
   "Web Design",
   "Web Entwicklung",
   "Logo Design",
   "Branding",
+  "App Entwicklung",
   "24/7 Hosting",
   "Security",
   "Marketing",
-  "App Entwicklung",
 ];
+
+const fade =
+  "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)";
 
 export function Marquee() {
   return (
     <div
-      className="marquee relative overflow-hidden border-y border-border bg-surface/40 py-3.5 sm:py-4"
-      aria-hidden
+      className="marquee-wrap relative overflow-hidden border-y border-white/10 py-3.5"
+      aria-label="Leistungen"
+      style={{ maskImage: fade, WebkitMaskImage: fade }}
     >
-      <div className="marquee-track flex w-max">
-        {[0, 1].map((half) => (
-          <div key={half} className="flex items-center">
+      <style>{`
+        @keyframes axeon-marquee { to { transform: translateX(-50%); } }
+        .axeon-track { animation: axeon-marquee 45s linear infinite; }
+        .marquee-wrap:hover .axeon-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .axeon-track { animation: none; } }
+      `}</style>
+
+      <div className="axeon-track flex w-max">
+        {[0, 1].map((set) => (
+          <ul
+            key={set}
+            aria-hidden={set === 1}
+            className="flex shrink-0 items-center"
+          >
             {items.map((item) => (
-              <span
-                key={`${half}-${item}`}
-                className="mx-5 flex items-center gap-5 whitespace-nowrap sm:mx-7 sm:gap-7"
-              >
-                <span className="font-display text-sm font-semibold tracking-[0.2em] text-muted uppercase sm:text-base">
+              <li key={item} className="flex items-center">
+                <span className="font-display px-6 text-sm font-medium text-white/60 sm:text-base">
                   {item}
                 </span>
-                <Sparkles size={14} className="text-accent" />
-              </span>
+                <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
+              </li>
             ))}
-          </div>
+          </ul>
         ))}
       </div>
     </div>

@@ -11,6 +11,7 @@ import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
 import { Templates } from "@/components/Templates";
 import { WhyAxeon } from "@/components/WhyAxeon";
+import { CtaBand } from "@/components/CtaBand";
 import { Configurator } from "@/components/Configurator";
 
 export default function Home() {
@@ -26,9 +27,10 @@ export default function Home() {
         <Process />
         <WhyAxeon />
         <Templates />
-        <Configurator />
+        {/* <Configurator /> */}
         <Faq />
         <Stats />
+        <CtaBand />
         <Contact />
       </main>
       <Footer />

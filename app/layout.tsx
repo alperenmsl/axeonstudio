@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/content";
 
-const spaceGrotesk = Space_Grotesk({
+// Überschriften: markante, moderne Grotesk mit Charakter
+const heading = Bricolage_Grotesque({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
 });
 
-const dmSans = DM_Sans({
+// Fließtext: ruhig und gut lesbar
+// (Variablenname bleibt --font-dm-sans, damit globals.css unverändert funktioniert)
+const body = Instrument_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -46,7 +48,7 @@ export default function RootLayout({
     <html
       lang="de"
       data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} h-full`}
+      className={`${heading.variable} ${body.variable} h-full`}
       suppressHydrationWarning
     >
       <body
