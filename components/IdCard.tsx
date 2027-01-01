@@ -117,7 +117,7 @@ export function IdCard() {
           {/* Foto */}
           <div className="relative overflow-hidden rounded-[1.4cqw] border border-white/15 bg-black">
             <Image
-              src="/images/Slpi.jpg"
+              src="/images/meselialperen.jpg"
               alt=""
               fill
               sizes="140px"
